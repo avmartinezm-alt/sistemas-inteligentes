@@ -2,11 +2,7 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-<<<<<<< HEAD
   "main": "server.js",
-=======
-  "main": "index.js",
->>>>>>> a439af81744000bb97a695286e3577507f703dc4
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -15,14 +11,9 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-<<<<<<< HEAD
     "axios": "^1.18.1",
     "cors": "^2.8.6",
     "csv-parser": "^3.2.1",
-=======
-    "axios": "^1.18.0",
-    "cors": "^2.8.6",
->>>>>>> a439af81744000bb97a695286e3577507f703dc4
     "express": "^5.2.1"
   }
 }
