@@ -53,7 +53,11 @@ const App: React.FC = () => (
       <IonTabs>
 
         <IonRouterOutlet>
+<<<<<<< HEAD
           <Route exact path="/">
+=======
+          <Route exact path="">
+>>>>>>> a439af81744000bb97a695286e3577507f703dc4
             <Redirect to = "/Inicio"/>
           </Route>
 

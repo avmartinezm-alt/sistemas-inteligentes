@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const axios = require("axios");
 
+<<<<<<< HEAD
 const { obtenerRiesgo } = require("./riesgo");
 const { obtenerRutas } = require("./rutas");
 
@@ -11,10 +12,13 @@ const { buscarLugar } = require("./services/geocoder");
 
 const { obtenerDistrito } = require("./services/reverseGeocoder");
 
+=======
+>>>>>>> a439af81744000bb97a695286e3577507f703dc4
 const app = express();
 
 app.use(cors());
 
+<<<<<<< HEAD
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -140,3 +144,51 @@ app.post("/ruta", async (req, res) => {
 app.listen(3000, () => {
   console.log("Server iniciado");
 });
+=======
+app.get("/", (req, res) => {
+    res.send("Servidor funcionando");
+});
+
+app.get("/buscar", async (req, res) => {
+
+    try {
+
+        const texto = req.query.q;
+
+        const respuesta = await axios.get(
+            "https://nominatim.openstreetmap.org/search",
+            {
+                params: {
+                    format: "json",
+                    q: `${texto}, Lima, Perú`,
+                    countrycodes: "pe",
+                    limit: 5
+                },
+                headers: {
+                    "User-Agent": "RutasCiclistas/1.0"
+                }
+            }
+        );
+
+        res.json(respuesta.data);
+
+    } catch (error) {
+
+        if (error.response) {
+            console.log("STATUS:", error.response.status);
+            console.log("DATA:", error.response.data);
+        } else {
+            console.log(error.message);
+        }
+
+        res.status(500).json({
+            error: error.message
+        });
+    }
+
+});
+
+app.listen(3000, () => {
+    console.log("Server iniciado");
+});
+>>>>>>> a439af81744000bb97a695286e3577507f703dc4
